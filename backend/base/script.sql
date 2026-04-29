@@ -1,0 +1,7 @@
+
+CREATE TABLE utilisateur(
+    nom VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL PRIMARY KEY,
+    mdp VARCHAR(255) NOT NULL
+)
+
