@@ -1,7 +1,7 @@
 import { apiJson } from './api'
 
 export type AuthUser = {
-  nom: string
+  name: string
   email: string
 }
 

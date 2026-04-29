@@ -21,7 +21,7 @@ class AuthController extends Controller
         /** @var User|null $user */
         $user = User::query()->where('email', $validated['email'])->first();
 
-        if (!$user || !Hash::check($validated['password'], $user->mdp)) {
+        if (!$user || !Hash::check($validated['password'], $user->password)) {
             throw ValidationException::withMessages([
                 'email' => ['Identifiants invalides.'],
             ]);
@@ -34,7 +34,7 @@ class AuthController extends Controller
         return response()->json([
             'token' => $token,
             'user' => [
-                'nom' => $user->nom,
+                'name' => $user->name,
                 'email' => $user->email,
             ],
         ]);
@@ -47,7 +47,7 @@ class AuthController extends Controller
 
         return response()->json([
             'user' => [
-                'nom' => $user->nom,
+                'name' => $user->name,
                 'email' => $user->email,
             ],
         ]);

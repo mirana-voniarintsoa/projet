@@ -199,6 +199,88 @@
   }
 }
 
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.navbar-logo {
+  font-size: 20px;
+}
+
+.navbar-title {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-h);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  border-color: var(--accent-border);
+}
+
+.nav-link.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.page {
+  padding: 24px;
+  text-align: left;
+}
+
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-card {
+  width: 100%;
+  max-width: 720px;
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page {
+    padding: 20px;
+    text-align: center;
+  }
+}
+
 .ticks {
   position: relative;
   width: 100%;

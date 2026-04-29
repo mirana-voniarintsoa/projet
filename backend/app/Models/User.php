@@ -12,25 +12,15 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $table = 'utilisateur';
-
-    protected $primaryKey = 'email';
-
-    protected $keyType = 'string';
-
-    public $incrementing = false;
-
-    public $timestamps = false;
-
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
-        'nom',
+        'name',
         'email',
-        'mdp',
+        'password',
     ];
 
     /**
@@ -39,11 +29,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'mdp',
+        'password',
+        'remember_token',
     ];
-
-    public function getAuthPasswordName(): string
-    {
-        return 'mdp';
-    }
 }
